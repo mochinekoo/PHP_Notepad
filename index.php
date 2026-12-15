@@ -61,8 +61,8 @@
         <div>メモ一覧</div>
         <div>
             <?php
-                $stmt = $pdo->prepare("SELECT * FROM `user_text` where user_name =" . "'" . $_SESSION['GitHubUserName'] . "'");
-                $stmt->execute();
+                $stmt = $pdo->prepare("SELECT * FROM `user_text` where user_name = :user_name");
+                $stmt->execute([':user_name' => $_SESSION['GitHubUserName']]);
                 $user_notepad = $stmt->fetchAll();
                 if (count($user_notepad) == 0) {
                     echo "保存しているメモはありません。";
@@ -76,9 +76,9 @@
                                 </tr>
                             </thead>
                             <tbody>';                    
-                    foreach ($user_notepad as $job) {        
-                        $text_data = $job["text_data"];
-                        $created_time = $job["created_time"];     
+                    foreach ($user_notepad as $user) {        
+                        $text_data = $user["text_data"];
+                        $created_time = $user["created_time"];     
                         echo '<tr>';         
                         echo '<th>'. $text_data .'</th>';
                         echo '<th>'. $created_time .'</th>';

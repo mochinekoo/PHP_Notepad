@@ -13,8 +13,8 @@
         echo "データベースの接続に失敗しました。機能を利用することができません。";
     }
 
-    $stmt = $pdo->prepare("INSERT INTO user_text (user_name, text_data, created_time) VALUES ('" . $_SESSION["GitHubUserName"] . "', '" . $_POST["NotepadTextInput"] ."', NOW() );");
-    $resultFunc = $stmt->execute();
+    $stmt = $pdo->prepare("INSERT INTO user_text (user_name, text_data, created_time) VALUES (':user_name', ':text_data', NOW() );");
+    $resultFunc = $stmt->execute([':user_name' => $_SESSION["GitHubUserName"], ':text_data', $_POST["NotepadTextInput"]]);
     if ($resultFunc) {
         echo "データベースに保存することができました。";
         echo "<a href='index.php'>戻る</a>";
