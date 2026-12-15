@@ -80,7 +80,7 @@
                         $text_data = $user["text_data"];
                         $created_time = $user["created_time"];     
                         echo '<tr>';         
-                        echo '<th>'. $text_data .'</th>';
+                        echo '<th>'. htmlspecialchars($text_data, ENT_QUOTES, 'UTF-8') .'</th>';
                         echo '<th>'. $created_time .'</th>';
                         echo '</tr>';
                     }
