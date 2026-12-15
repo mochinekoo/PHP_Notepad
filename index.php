@@ -54,6 +54,10 @@
 
     <!-- メモ一覧 -->
      <div>
+        <form method="post" action="/create_notepad.php">
+            <label>保存したい内容:<input name="NotepadTextInput" type="text"></label>
+            <button name="NotepadTextButton">送信</button>
+        </form>
         <div>メモ一覧</div>
         <div>
             <?php
@@ -74,9 +78,11 @@
                             <tbody>';                    
                     foreach ($user_notepad as $job) {        
                         $text_data = $job["text_data"];
-                        $created_time = $job["created_time"];              
+                        $created_time = $job["created_time"];     
+                        echo '<tr>';         
                         echo '<th>'. $text_data .'</th>';
                         echo '<th>'. $created_time .'</th>';
+                        echo '</tr>';
                     }
                     echo '  </tbody>';
                     echo '</table>';
