@@ -39,6 +39,7 @@
 
         $response = curl_exec($ch);
         $user = json_decode($response, true);
+        session_regenerate_id(true);
         $_SESSION['GitHubUserName'] = $user['login'];
 
         if (!isset($user['login'])) {
