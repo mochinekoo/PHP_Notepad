@@ -1,6 +1,10 @@
 <?php
     session_start();
 
+    if (!isset($_SESSION['GitHubUserName'])) {
+        header('Location: index.php');
+        exit;
+    }
     if (!isset($_POST['NotepadTextButton']) || !isset($_POST['NotepadTextInput'])) {
         header('Location: index.php');
         exit;
