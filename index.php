@@ -1,5 +1,9 @@
 <?php
     session_start();
+
+    if (!isset($_SESSION['csrf_token'])) {
+        $_SESSION['csrf_token'] = bin2hex(random_bytes(64));
+    }
 ?>
 
 <html lang="ja">
@@ -30,6 +34,7 @@
             }
         ?>
         <form method="post" action="/logout.php">
+            <input type="hidden" name="csrf_token" value="<?php echo htmlspecialchars($_SESSION['csrf_token'], ENT_QUOTES, 'UTF-8'); ?>">
             <button type="submit" name="LogoutButton">ログアウト</button>
         </form>
     </div>
@@ -55,6 +60,7 @@
     <!-- メモ一覧 -->
      <div>
         <form method="post" action="/create_notepad.php">
+            <input type="hidden" name="csrf_token" value="<?php echo htmlspecialchars($_SESSION['csrf_token'], ENT_QUOTES, 'UTF-8'); ?>">
             <label>保存したい内容:<input name="NotepadTextInput" type="text"></label>
             <button name="NotepadTextButton">送信</button>
         </form>
