@@ -9,7 +9,16 @@
 </head>
 <body>
 
-    <!-- ボタン -->
+    <?php
+        $config = require __DIR__ . '/env.php';
+        try {
+            $pdo = new PDO("mysql:host={$config['db_host']};dbname={$config['db_name']};charset=utf8mb4",$config['db_user'],$config['db_password']);
+        } catch (PDOException $e) {
+            echo "データベースの接続に失敗しました。機能を利用することができません。";
+        }
+    ?>
+
+    <!-- ログイン・ログアウト -->
     <div>
         <?php
             if (!isset($_SESSION["GitHubUserName"])) {
@@ -42,6 +51,39 @@
             }
         ?>
     </div>
+
+    <!-- メモ一覧 -->
+     <div>
+        <div>メモ一覧</div>
+        <div>
+            <?php
+                $stmt = $pdo->prepare("SELECT * FROM `user_text` where user_name =" . "'" . $_SESSION['GitHubUserName'] . "'");
+                $stmt->execute();
+                $user_notepad = $stmt->fetchAll();
+                if (count($user_notepad) == 0) {
+                    echo "保存しているメモはありません。";
+                }
+                else {
+                    echo '<table>
+                            <thead>
+                                <tr>
+                                    <th scope="col">メモの内容</th>
+                                    <th scope="col">作成時間</th>
+                                </tr>
+                            </thead>
+                            <tbody>';                    
+                    foreach ($user_notepad as $job) {        
+                        $text_data = $job["text_data"];
+                        $created_time = $job["created_time"];              
+                        echo '<th>'. $text_data .'</th>';
+                        echo '<th>'. $created_time .'</th>';
+                    }
+                    echo '  </tbody>';
+                    echo '</table>';
+                }
+            ?>
+        </div>
+     </div>
 
 </body>
 </html>
